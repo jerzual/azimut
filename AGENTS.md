@@ -118,7 +118,7 @@ Custom TypeScript engine using an Entity-Behavior pattern:
 ### Technology Stack
 
 - **3D**: Three.js via angular-three v5 (custom elements with `ngt-` prefix, `angular-three/dom` for canvas)
-- **State**: @ngrx/signals (`signalStore`, `withEntities`, `withState`, `withComputed`, `withMethods`) + @angular-architects/ngrx-toolkit
+- **State**: @ngrx/signals (`signalStore`, `withEntities`, `withState`, `withComputed`, `withMethods`) + @ngrx-toolkit/core
 - **Noise**: fast-simplex-noise for terrain
 - **Installed but not yet imported**: ROT.js (procedural generation), Tone.js + Tonal (music/sound)
 - **Backend**: Fastify SSR server + CouchDB (via docker-compose)
