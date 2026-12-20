@@ -1,4 +1,5 @@
-import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
+import './polyfills';
+import { enableProdMode, provideZonelessChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
 import { AppComponent } from './app/app.component';
@@ -11,5 +12,5 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
 	...appConfig,
-	providers: [provideZoneChangeDetection(), ...appConfig.providers],
+	providers: [provideZonelessChangeDetection(), ...appConfig.providers],
 }).catch((err) => console.error(err));

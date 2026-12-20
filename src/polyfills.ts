@@ -1,7 +1,6 @@
 /**
  * Polyfills loaded before the app (see `polyfills` in angular.json).
  */
-import 'zone.js';
 
 /**
  * `crypto.randomUUID` only exists in secure contexts (https or localhost).

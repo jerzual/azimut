@@ -1,4 +1,4 @@
-import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
+import { enableProdMode, provideZonelessChangeDetection } from '@angular/core';
 
 import { environment } from './environments/environment';
 
@@ -19,7 +19,7 @@ const bootstrap = (context: BootstrapContext) =>
 		AppComponent,
 		{
 			...config,
-			providers: [provideZoneChangeDetection(), ...config.providers],
+			providers: [provideZonelessChangeDetection(), ...config.providers],
 		},
 		context,
 	);
