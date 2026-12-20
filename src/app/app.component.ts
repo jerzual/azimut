@@ -2,21 +2,17 @@ import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { LoadingComponent } from './core/components/loading/loading.component';
-import { SceneComponent } from './scene/components/scene/scene.component';
 import { UserInterfaceStore } from './ui';
 
 @Component({
 	selector: 'app-root',
-	imports: [LoadingComponent, RouterOutlet, SceneComponent],
+	imports: [LoadingComponent, RouterOutlet],
 	providers: [UserInterfaceStore],
 	template: `@if (loading) {
 			<app-loading />
 		}
-		<main class="azimut-main">
-			@defer {
-				<app-scene></app-scene>
-			}
-		</main>
+		<!-- local isometric view goes here; the world map debug view is in /admin -->
+		<main class="azimut-main"></main>
 		<aside class="azimut-ui">
 			<router-outlet></router-outlet>
 		</aside> `,

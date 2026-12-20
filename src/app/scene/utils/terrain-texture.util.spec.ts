@@ -5,6 +5,7 @@ import { elevationToRgb } from '../../../engine/elevation-colors.const';
 import type Level from '../../../engine/level.interface';
 import type { Tile } from '../../../engine/tile.class';
 import { TileType } from '../../../engine/tile.class';
+import { createTerrainGeometry } from './terrain-geometry.util';
 import { createTerrainTexture } from './terrain-texture.util';
 
 function makeTile(x: number, y: number, elevation = 0): Tile {
@@ -82,6 +83,41 @@ describe('createTerrainTexture', () => {
 		expect(data[3]).toBe(255);
 
 		texture.dispose();
+	});
+
+	it('should color each terrain vertex with its own tile elevation', () => {
+		const width = 3;
+		const height = 4;
+		const terrain: Level = {
+			width,
+			height,
+			currentPlayers: 0,
+			tiles: Array.from({ length: width * height }, (_, i) => {
+				const x = i % width;
+				const y = Math.floor(i / width);
+				return makeTile(x, y, (y * width + x) / (width * height));
+			}),
+		};
+
+		const texture = createTerrainTexture(terrain);
+		const geometry = createTerrainGeometry(terrain);
+		const data = texture.image.data as Uint8Array;
+		const uv = geometry.attributes['uv'];
+
+		for (const tile of terrain.tiles) {
+			const vertex = tile.y * width + tile.x;
+			// Nearest-filter lookup, as the GPU does with flipY = false
+			const tx = Math.min(width - 1, Math.floor(uv.getX(vertex) * width));
+			const ty = Math.min(height - 1, Math.floor(uv.getY(vertex) * height));
+			const t = (ty * width + tx) * 4;
+
+			expect([data[t], data[t + 1], data[t + 2]]).toEqual(
+				elevationToRgb(tile.elevation ?? 0),
+			);
+		}
+
+		texture.dispose();
+		geometry.dispose();
 	});
 
 	it('should use NearestFilter for pixelated look', () => {

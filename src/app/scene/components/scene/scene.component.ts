@@ -4,7 +4,7 @@ import {
 	ChangeDetectionStrategy,
 	computed,
 	effect,
-	inject,
+	input,
 } from '@angular/core';
 import { extend, injectStore } from 'angular-three';
 import { NgtCanvas } from 'angular-three/dom';
@@ -17,7 +17,7 @@ import {
 	DataTexture,
 } from 'three';
 
-import { GameStore } from '../../../game/services/game.store';
+import Level from '../../../../engine/level.interface';
 import { createTerrainGeometry } from '../../utils/terrain-geometry.util';
 import { createTerrainTexture } from '../../utils/terrain-texture.util';
 
@@ -44,12 +44,11 @@ extend({
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraphComponent {
-	private gameStore = inject(GameStore);
 	private store = injectStore();
 
 	private previousTexture: DataTexture | null = null;
 
-	terrain = this.gameStore.terrain;
+	terrain = input<Level | null>(null);
 
 	terrainTexture = computed(() => {
 		const terrain = this.terrain();
@@ -105,9 +104,11 @@ export class SceneGraphComponent {
 		<ngt-canvas
 			[camera]="{ position: [256, 400, 450], fov: 50, near: 1, far: 2000 }"
 		>
-			<app-scene-graph *canvasContent />
+			<app-scene-graph *canvasContent [terrain]="terrain()" />
 		</ngt-canvas>
 	`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SceneComponent {}
+export class SceneComponent {
+	terrain = input<Level | null>(null);
+}

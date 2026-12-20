@@ -41,6 +41,34 @@ describe('LevelBuilder', () => {
 		}
 	});
 
+	it('should tile seamlessly on both axes', () => {
+		const size = 128;
+		const level = new LevelBuilder({ seed, width: size, height: size })
+			.generateElevation()
+			.build();
+		const e = (x: number, y: number) =>
+			level.tiles[(y % size) * size + (x % size)].elevation ?? 0;
+
+		let maxInner = 0;
+		let maxSeam = 0;
+		for (let i = 0; i < size; i++) {
+			for (let j = 0; j < size - 1; j++) {
+				maxInner = Math.max(
+					maxInner,
+					Math.abs(e(j, i) - e(j + 1, i)),
+					Math.abs(e(i, j) - e(i, j + 1)),
+				);
+			}
+			maxSeam = Math.max(
+				maxSeam,
+				Math.abs(e(size - 1, i) - e(0, i)),
+				Math.abs(e(i, size - 1) - e(i, 0)),
+			);
+		}
+
+		expect(maxSeam).toBeLessThanOrEqual(maxInner);
+	});
+
 	it('should produce different output for different seeds', () => {
 		const level1 = new LevelBuilder({ seed: 'seed-a', width, height })
 			.generateElevation()
