@@ -28,7 +28,10 @@
 						"ssr": {
 							"entry": "src/server.ts"
 						},
-						"allowedCommonJsDependencies": ["fast-simplex-noise"]
+						"allowedCommonJsDependencies": ["fast-simplex-noise"],
+						"security": {
+							"allowedHosts": ["localhost", "127.0.0.1", "server"]
+						}
 					},
 					"configurations": {
 						"production": {

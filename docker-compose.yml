@@ -81,6 +81,11 @@ services:
       - NODE_ENV=development
       - 'AZIMUT_COUCHDB_HOST=${AZIMUT_COUCHDB_HOST:-http://couchdb:5984}'
       - AZIMUT_FRONT_URL
+      # Extra hostnames allowed by Angular SSR (comma-separated), merged with
+      # security.allowedHosts in angular.json (localhost, 127.0.0.1, server).
+      # In production, set it to the public domain, e.g. NG_ALLOWED_HOSTS=azimut.example.com
+      # See https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf
+      - 'NG_ALLOWED_HOSTS=${NG_ALLOWED_HOSTS:-}'
     networks:
       - azimut-network
 
